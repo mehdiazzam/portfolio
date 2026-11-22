@@ -59,7 +59,6 @@ export const projects: Project[] = [
       "Socket.IO",
     ],
     link: "http://76.13.9.191:8080/",
-    repo: "https://gitlab.com/ram-dos/pharmalink-frontend",
     coverBackground: `url("${import.meta.env.BASE_URL}PharmaLink.png")`,
     images: [
       {

@@ -68,7 +68,7 @@ export function About() {
 
           <ol className="relative ml-2 border-l border-accent/40 pl-7">
             {content.experience.items.map((item) => (
-              <li key={item.role} className="relative pb-8 last:pb-0">
+              <li key={`${item.role}-${item.period}`} className="relative pb-8 last:pb-0">
                 <span
                   className="absolute -left-[2.05rem] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent bg-canvas"
                   aria-hidden
@@ -77,6 +77,7 @@ export function About() {
                   {item.period}
                 </p>
                 <h3 className="mt-2 text-lg font-medium text-ink">{item.role}</h3>
+                <p className="mt-1 text-sm text-ink">{item.org}</p>
                 <p className="mt-2 text-sm text-ink-muted">{item.description}</p>
               </li>
             ))}

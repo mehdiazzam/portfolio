@@ -32,19 +32,35 @@ export const content = {
   },
   experience: {
     eyebrow: "Experience",
-    headline: "Freelance work and building my own product frontend.",
+    headline: "Product frontend, client work, and earlier roles.",
     items: [
       {
-        period: "2024 — Present",
-        role: "Freelance Frontend Developer",
+        period: "2025 — Present",
+        role: "Frontend Developer",
+        org: "PharmaLink",
         description:
-          "Landing pages and client websites—responsive layouts, clear structure, and polished UI.",
+          "Frontend for a bilingual supply desk. Pharmacies order from warehouses, and both sides handle offers, invoices, and chat.",
       },
       {
-        period: "2025 — Present",
-        role: "Personal Product — Frontend",
+        period: "Jan 2025 — Jun 2025",
+        role: "Intern",
+        org: "ZOVU",
         description:
-          "Building the PharmaLink frontend — the supply desk pharmacies and warehouses use to order, fulfill, and invoice.",
+          "Six-month remote internship on a restaurant operating system for point of sale, reservations, online orders, loyalty, and payments.",
+      },
+      {
+        period: "Nov 2023 — Present",
+        role: "Freelance Frontend Developer",
+        org: "Self-employed",
+        description:
+          "Landing pages and web apps in React, TypeScript, and Tailwind CSS, from the design handoff through deployment.",
+      },
+      {
+        period: "2021 — 2023",
+        role: "Independent Distributor",
+        org: "QNET",
+        description:
+          "Marketed QNET products directly to customers, across wellness, personal care, home, watches, and jewellery.",
       },
     ],
   },
