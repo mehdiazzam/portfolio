@@ -1,0 +1,25 @@
+{
+  "name": "Mehdi Azzam | Frontend Developer",
+  "short_name": "Mehdi Azzam",
+  "description": "Portfolio of Mehdi Azzam, frontend developer specializing in React, TypeScript, and Tailwind CSS.",
+  "start_url": "/portfolio/",
+  "scope": "/portfolio/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/portfolio/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/portfolio/og-image.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
