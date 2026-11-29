@@ -5,6 +5,7 @@ import { LoadingScreen } from "./components/LoadingScreen";
 import { MobileBottomNav } from "./components/MobileBottomNav";
 import { Navbar } from "./components/Navbar";
 import { useAppRoute } from "./hooks/useAppRoute";
+import { useDocumentSeo } from "./hooks/useDocumentSeo";
 import { useSectionReveal } from "./hooks/useSectionReveal";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import { content } from "./lib/content";
@@ -20,6 +21,7 @@ function App() {
   useSectionReveal();
 
   const route = useAppRoute();
+  useDocumentSeo(route);
   const [isLoading, setIsLoading] = useState(() => {
     if (typeof window === "undefined") return true;
     return sessionStorage.getItem(LOADING_SEEN_KEY) !== "1";

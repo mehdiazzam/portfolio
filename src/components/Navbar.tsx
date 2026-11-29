@@ -1,4 +1,5 @@
 import { Download } from "lucide-react";
+import { PalettePicker } from "./PalettePicker";
 import { ThemeToggle } from "./ThemeToggle";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { isNavItemActive, navItems, scrollToSection } from "../lib/navigation";
@@ -22,18 +23,16 @@ export function Navbar() {
           <a
             href="#hero"
             onClick={(event) => handleNavClick(event, "#hero")}
-            className="absolute left-4 flex min-h-11 items-center gap-2"
+            className="absolute left-4 flex min-h-11 items-center"
             aria-label="Back to home"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-accent/50 font-display text-sm font-semibold text-accent">
-              MA
-            </span>
-            <span className="font-display text-base font-semibold tracking-tight text-ink">
+            <span className="font-display text-lg font-semibold tracking-tight text-ink">
               Mehdi
             </span>
           </a>
 
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
+            <PalettePicker compact />
             <ThemeToggle compact className="mobile-icon-btn" />
             <a
               href={cvHref}
@@ -53,11 +52,8 @@ export function Navbar() {
           <a
             href="#hero"
             onClick={(event) => handleNavClick(event, "#hero")}
-            className="flex items-center gap-3"
+            className="flex items-center"
           >
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-accent/50 font-display text-lg font-semibold text-accent">
-              MA
-            </span>
             <span className="font-display text-2xl font-semibold tracking-tight text-ink">
               Mehdi
             </span>
@@ -84,6 +80,7 @@ export function Navbar() {
         </div>
 
         <div className="flex flex-col gap-3 px-6 py-6">
+          <PalettePicker />
           <ThemeToggle className="rounded-sm border border-line px-3 py-2 text-ink-muted transition hover:border-accent hover:text-accent" />
           <a
             href={cvHref}

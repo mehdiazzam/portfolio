@@ -1,14 +1,6 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-
-export type ThemeMode = "light" | "dark";
-
-type ThemeContextValue = {
-  theme: ThemeMode;
-  toggleTheme: () => void;
-};
-
-const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+import { ThemeContext, type ColorPalette, type ThemeMode } from "./themeContext";
 
 function getInitialTheme(): ThemeMode {
   if (typeof window === "undefined") return "dark";
@@ -19,8 +11,18 @@ function getInitialTheme(): ThemeMode {
     : "dark";
 }
 
+function getInitialPalette(): ColorPalette {
+  if (typeof window === "undefined") return "amber";
+  const stored = window.localStorage.getItem("palette") as ColorPalette | null;
+  if (stored === "amber" || stored === "emerald" || stored === "cobalt") {
+    return stored;
+  }
+  return "amber";
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [palette, setPalette] = useState<ColorPalette>(getInitialPalette);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -37,21 +39,21 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     meta.setAttribute("content", themeColor);
   }, [theme]);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    document.documentElement.setAttribute("data-palette", palette);
+    window.localStorage.setItem("palette", palette);
+  }, [palette]);
+
   const value = useMemo(
     () => ({
       theme,
       toggleTheme: () => setTheme((prev) => (prev === "dark" ? "light" : "dark")),
+      palette,
+      setPalette,
     }),
-    [theme],
+    [theme, palette],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
-}
-
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error("useTheme must be used within ThemeProvider");
-  }
-  return context;
 }

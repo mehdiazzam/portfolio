@@ -1,7 +1,7 @@
 {
   "name": "portfolio",
   "private": true,
-  "homepage": "mehdiazzam.github.io/portfolio",
+  "homepage": "https://mehdiazzam.github.io/portfolio/",
   "version": "0.0.0",
   "type": "module",
   "scripts": {

@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { ArrowLeft, ArrowRight, Expand, ExternalLink } from "lucide-react";
 import { SiGithub, SiGitlab } from "react-icons/si";
+import { PalettePicker } from "../components/PalettePicker";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { ImageLightbox } from "../components/ui/ImageLightbox";
 import type { Project, ProjectImage } from "../lib/projects";
@@ -39,6 +40,7 @@ function ProjectChrome({
           <ArrowLeft size={18} />
         </a>
         <p className="min-w-0 flex-1 truncate font-display text-lg text-ink">{title}</p>
+        <PalettePicker compact />
         <ThemeToggle compact className="mobile-icon-btn" />
       </div>
     </header>

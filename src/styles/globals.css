@@ -43,6 +43,30 @@
   color-scheme: light;
 }
 
+[data-palette='emerald'] {
+  --color-accent: 158 72% 48%;
+  --color-accent-2: 162 65% 36%;
+  --color-glow: 158 80% 55%;
+}
+
+[data-theme='light'][data-palette='emerald'] {
+  --color-accent: 160 80% 28%;
+  --color-accent-2: 164 72% 22%;
+  --color-glow: 160 75% 36%;
+}
+
+[data-palette='cobalt'] {
+  --color-accent: 213 94% 66%;
+  --color-accent-2: 220 82% 54%;
+  --color-glow: 213 95% 72%;
+}
+
+[data-theme='light'][data-palette='cobalt'] {
+  --color-accent: 221 83% 46%;
+  --color-accent-2: 226 76% 36%;
+  --color-glow: 221 85% 54%;
+}
+
 * {
   box-sizing: border-box;
 }
